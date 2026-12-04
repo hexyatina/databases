@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="Arial, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Концептуальна ER-модель: Електронний журнал коледжу (Crow's Foot)</text>
+
+  <!-- Departments -->
+  <rect x="40" y="70" width="210" height="115" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="40" y="70" width="210" height="30" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="145" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Departments (Підрозділи)</text>
+  <text x="52" y="120" font-size="12" fill="#0f172a">PK department_id (INT)</text>
+  <text x="52" y="140" font-size="12" fill="#334155">UQ code (VARCHAR(10))</text>
+  <text x="52" y="160" font-size="12" fill="#334155">name (TEXT)</text>
+
+  <!-- Teachers -->
+  <rect x="40" y="250" width="210" height="135" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="40" y="250" width="210" height="30" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="145" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Teachers (Викладачі)</text>
+  <text x="52" y="300" font-size="12" fill="#0f172a">PK teacher_id (INT)</text>
+  <text x="52" y="320" font-size="12" fill="#334155">full_name (TEXT)</text>
+  <text x="52" y="340" font-size="12" fill="#334155">UQ email (TEXT)</text>
+  <text x="52" y="360" font-size="12" fill="#334155">academic_title (TEXT)</text>
+
+  <!-- Courses -->
+  <rect x="370" y="70" width="220" height="150" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="370" y="70" width="220" height="30" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="480" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Courses (Курси)</text>
+  <text x="382" y="120" font-size="12" fill="#0f172a">PK course_id (INT)</text>
+  <text x="382" y="140" font-size="12" fill="#334155">UQ code (VARCHAR(16))</text>
+  <text x="382" y="160" font-size="12" fill="#334155">title (TEXT)</text>
+  <text x="382" y="180" font-size="12" fill="#334155">credits (SMALLINT, 1..30)</text>
+  <text x="382" y="200" font-size="12" fill="#334155">tuition_fee (NUMERIC(10,2))</text>
+
+  <!-- Enrollments (M:N associative) -->
+  <rect x="370" y="310" width="220" height="145" rx="6" fill="#fff7ed" stroke="#9a3412" stroke-width="2"/>
+  <rect x="370" y="310" width="220" height="30" rx="6" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+  <text x="480" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2d12">Enrollments (Реєстрації)</text>
+  <text x="382" y="360" font-size="12" fill="#7c2d12">PK/FK student_id, course_id</text>
+  <text x="382" y="380" font-size="12" fill="#334155">enrolled_at (DATE)</text>
+  <text x="382" y="400" font-size="12" fill="#334155">status (VARCHAR(20))</text>
+  <text x="382" y="420" font-size="12" fill="#334155">grade (SMALLINT, 0..100)</text>
+
+  <!-- Students -->
+  <rect x="700" y="290" width="220" height="150" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="700" y="290" width="220" height="30" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="810" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Students (Студенти)</text>
+  <text x="712" y="340" font-size="12" fill="#0f172a">PK student_id (INT)</text>
+  <text x="712" y="360" font-size="12" fill="#334155">full_name (TEXT)</text>
+  <text x="712" y="380" font-size="12" fill="#334155">UQ email (TEXT)</text>
+  <text x="712" y="400" font-size="12" fill="#334155">enrolled_year (SMALLINT)</text>
+
+  <!-- Groups -->
+  <rect x="700" y="70" width="220" height="125" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="700" y="70" width="220" height="30" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="810" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Groups (Групи)</text>
+  <text x="712" y="120" font-size="12" fill="#0f172a">PK group_id (INT)</text>
+  <text x="712" y="140" font-size="12" fill="#334155">UQ group_code (VARCHAR(16))</text>
+  <text x="712" y="160" font-size="12" fill="#334155">specialty (TEXT)</text>
+
+  <!-- Relationships -->
+  <!-- Departments 1:N Courses -->
+  <line x1="250" y1="125" x2="370" y2="125" stroke="#334155" stroke-width="2"/>
+  <text x="310" y="116" text-anchor="middle" font-size="11" fill="#0f172a">1 : N (містить)</text>
+  <!-- Teachers 1:N Courses -->
+  <polyline points="250,310 310,310 310,185 370,185" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="295" y="245" text-anchor="middle" font-size="11" fill="#0f172a">1 : N (викладає)</text>
+  <!-- Courses 1:N Enrollments -->
+  <line x1="480" y1="220" x2="480" y2="310" stroke="#9a3412" stroke-width="2"/>
+  <text x="530" y="270" text-anchor="middle" font-size="11" fill="#7c2d12">1 : N (має)</text>
+  <!-- Students 1:N Enrollments -->
+  <line x1="700" y1="365" x2="590" y2="365" stroke="#9a3412" stroke-width="2"/>
+  <text x="645" y="355" text-anchor="middle" font-size="11" fill="#7c2d12">1 : N (обирає)</text>
+  <!-- Groups 1:N Students -->
+  <line x1="810" y1="195" x2="810" y2="290" stroke="#334155" stroke-width="2"/>
+  <text x="855" y="248" text-anchor="middle" font-size="11" fill="#0f172a">1 : N (навчає)</text>
+  <!-- Departments 1:N Teachers -->
+  <line x1="145" y1="185" x2="145" y2="250" stroke="#334155" stroke-width="2"/>
+  <text x="190" y="220" text-anchor="middle" font-size="11" fill="#0f172a">1 : N</text>
+
+  <text x="480" y="505" text-anchor="middle" font-size="12" fill="#475569">Проміжна сутність Enrollments реалізує зв'язок M:N між Students та Courses і зберігає дату, статус та оцінку.</text>
+</svg>
